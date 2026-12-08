@@ -18,6 +18,9 @@
 # GitHub workflows
 !/.github/
 
+# Banner
+!/banner.png
+
 # Temporary files
 *.tmp
 *.bak
