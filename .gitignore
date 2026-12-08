@@ -1,0 +1,43 @@
+# Ignore everything in the project root
+/*
+
+# Project source
+!/AE2/
+
+# Build and test scripts
+!/build.bat
+!/start.bat
+!/test.bat
+
+# Repository files
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CHANGELOG.md
+
+# GitHub workflows
+!/.github/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Generated packages
+*.zip
+*.ftl
+*.7z
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem

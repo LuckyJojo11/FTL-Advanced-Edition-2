@@ -1,0 +1,222 @@
+<event name="SLUG_HOLOGRAPHIC_SHIP">
+    <text>As soon as you arrive a slug teleports onto your bridge. It's clear they want to see you dead. They ask you, how you would like to die</text>
+
+    <choice>
+        <text>Rebels...</text>
+        <event>
+            <text>A light in front of your ship starts flickering orange. Then a Rebel Fighter appears in front of you. You charge your weapons</text>
+            <ship load="SLUG_HOLOGRAM_REBEL" hostile="true"/>
+        </event>
+    </choice>
+    <choice>
+        <text>Mantis...</text>
+        <event>
+            <text>A light in front of your ship starts flickering red. Then a Mantis Fighter appears in front of you. You charge your weapons</text>
+            <ship load="SLUG_HOLOGRAM_MANTIS" hostile="true"/>
+        </event>
+    </choice>
+    <choice>
+        <text>Zoltan...</text>
+        <event>
+            <text>A light in front of your ship starts flickering green. Then a Zoltan Fighter appears in front of you. You charge your weapons</text>
+            <ship load="SLUG_HOLOGRAM_ZOLTAN" hostile="true"/>
+        </event>
+    </choice>
+    <choice>
+        <text>We don't want to die!</text>
+        <event>
+            <text>The Slugs turn away from you. You hear a heavy hacking drone landing and your ship turns dark.</text>
+            <!-- Limit Reactor to 1 and disable all subsystems-->
+            <choice>
+                <text>Continue...</text>
+                <event>
+                    <text>Then the slug starts to attack. You hear more Slugs beaming onto your ship. As long as they are alive you can't do anything.</text>
+                    <boarders min="3" max="5" class="slug"/>
+                </event>
+            </choice>
+        </event>
+    </choice>
+    <choice req="slug" lvl="1" hidden="true">
+        <text>[Slug Crew] Try to negotiate with the Slugs</text>
+        <event load="SLUG_HOLOGRAPHIC_SHIP_NEGOTIATION_LIST"/>
+    </choice>
+</event>
+
+<event name="SLUG_HOLOGRAPHIC_SHIP_VICTORY">
+    <text>The slugs look at you. They seem to think what they do next</text>
+    <choice>
+        <text>Continue...</text>
+        <event load="SLUG_HOLOGRAPHIC_SHIP_VICTORY_LIST"/>
+    </choice>
+</event>
+
+<!--
+****************
+* Event Lists  *
+****************
+-->
+<eventList name="SLUG_HOLOGRAPHIC_SHIP_NEGOTIATION_LIST">
+    <event>
+        <text>The Slugs ignore your telepathic attempts to make contact and their enormous vessel charges its weapons. They dematerialize from your bridge</text>
+        <ship load="SLUG_HOLOGRAM_SLUG" hostile="true"/>
+    </event>
+    <event>
+        <text>The Slugs respond to your crew and they stare at each other for several minutes. Then they disappear.</text>
+    </event>
+    <event>
+        <text>The Slugs talk to your crewmember. He tells you that they want you to come onto their ship to do some shopping.</text>
+        <store/>
+    </event>
+</eventList>
+
+<eventList name="SLUG_HOLOGRAPHIC_SHIP_VICTORY_LIST">
+    <event>
+        <text>In a moment you don't look at them they start to attack you</event>
+        <boarders min="2" max="3" class="slug"/>
+    </event>
+    <event>
+        <text>In a moment you don't look at them they teleport out of your ship. You wait several minutes but you don't get a sign of life</text>
+    </event>
+    <event>
+        <text>They seem to be impressed by your vessel. One of them offers to join your Crew.</event>
+        <choice>
+            <text>Accept their offer</text>
+            <event>
+                <text>The Slug introduces himself as Slocknog. He puts on Federation uniform</text>
+                <crewMember amount="1" class="slug" piloting="2" combat="2">Slocknog</crewMember>
+            </event>
+        </choice>
+        <choice hidden="true">
+            <text>Decline politely</text>
+            <event>
+                <text>The Slug offers you some valuable Scrap</text>
+                <autoReward level="MED">standard</autoReward>
+            </event>
+        </choice>
+    </event>
+</eventList>
+
+<!-- Test Events -->
+<event name="AEII_CHOICE_TYPES_TEST">
+    <text>AEII Native Choice Types Test.&#10;&#10;Select an option to test its functionality. Disabled options must not be selectable.</text>
+
+    <!-- Native Options -->
+
+    <choice>
+        <text>Native White Option</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice req="pilot" lvl="1">
+        <text>Native Blue Option</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <!-- Explicit Vanilla Types -->
+
+    <choice type="0">
+        <text>Explicit Type 0</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="1">
+        <text>Explicit Type 1 (Disabled)</text>
+        <event load="AEII_CHOICE_TYPES_TEST_FAILED"/>
+    </choice>
+
+    <choice type="2">
+        <text>Explicit Type 2</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <!-- Custom Types -->
+
+    <choice type="3">
+        <text>Red Option (Type 3)</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="4">
+        <text>Green Option (Type 4)</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="5">
+        <text>Pink Option (Type 5)</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="6">
+        <text>Orange Option (Type 6)</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="7">
+        <text>Disabled Red Option (Type 7)</text>
+        <event load="AEII_CHOICE_TYPES_TEST_FAILED"/>
+    </choice>
+
+    <!-- Fallback Test -->
+
+    <choice type="9999">
+        <text>Undefined Type (Fallback to Type 0)</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <!-- Requirement Tests -->
+
+    <choice type="3" req="engines" lvl="1">
+        <text>Red Option with fulfilled Requirement</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice type="3" req="slug" lvl="99">
+        <text>Red Option with unfulfilled Requirement</text>
+        <event load="AEII_CHOICE_TYPES_TEST_FAILED"/>
+    </choice>
+
+    <!-- Multiline Test -->
+
+    <choice type="3">
+        <text>This is a very long red option designed to test automatic line wrapping. Every line of this option, including its automatically generated number, should be rendered in the same color.</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <!-- Resource Test -->
+
+    <choice type="6">
+        <text>Resource Reward Test</text>
+        <event>
+            <text>The resource reward was received successfully.</text>
+            <item_modify>
+                <item type="scrap" min="10" max="10"/>
+                <item type="fuel" min="2" max="2"/>
+            </item_modify>
+            <choice>
+                <text>Return to Test</text>
+                <event load="AEII_CHOICE_TYPES_TEST"/>
+            </choice>
+        </event>
+    </choice>
+
+    <!-- Exit -->
+
+    <choice>
+        <text>Exit Test</text>
+        <event/>
+    </choice>
+</event>
+
+<event name="AEII_CHOICE_TYPES_TEST_FAILED">
+    <text>FAIL: A disabled option was selected. The native Choice Type implementation is not working correctly.</text>
+
+    <choice>
+        <text>Return to Test</text>
+        <event load="AEII_CHOICE_TYPES_TEST"/>
+    </choice>
+
+    <choice>
+        <text>Exit Test</text>
+        <event/>
+    </choice>
+</event>

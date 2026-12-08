@@ -1,0 +1,19 @@
+<ship name="SLUG_HOLOGRAM_REBEL" auto_blueprint="SHIPS_REBEL">
+    <destroyed load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+    <deadCrew load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+</ship>
+
+<ship name="SLUG_HOLOGRAM_MANTIS" auto_blueprint="SHIPS_MANTIS">
+    <destroyed load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+    <deadCrew load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+</ship>
+
+<ship name="SLUG_HOLOGRAM_ZOLTAN" auto_blueprint="SHIPS_ZOLTAN">
+    <destroyed load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+    <deadCrew load="SLUG_HOLOGRAPHIC_SHIP_VICTORY"/>
+</ship>
+
+<ship name="SLUG_HOLOGRAM_SLUG" auto_blueprint="SHIPS_JELLY">
+    <destroyed load="DESTROYED_DEFAULT"/>
+    <deadCrew load="DEAD_CREW_DEFAULT"/>
+</ship>

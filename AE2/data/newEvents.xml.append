@@ -1,0 +1,4 @@
+<mod:findName type="textList" name="TIPS_LIST_PC">
+    <mod-append:text>TIP: AEII - Discover new content throughout the galaxy!</mod-append:text>
+    <mod-append:text>TIP: Feedback - Report any bugs you encounter on Github.</mod-append:text>
+</mod:findName>

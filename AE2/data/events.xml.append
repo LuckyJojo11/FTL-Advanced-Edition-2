@@ -1,0 +1,36 @@
+<event name="START_GAME">
+    <text>Welcome to FTL: Advanced Edition II!&#10;&#10;The data you carry is vital to the remaining Federation fleet. You'll need supplies for the journey, so make sure to explore each sector before moving on to the next. But get to the exit before the pursuing Rebel fleet can catch up!</text>
+
+    <choice>
+        <text>Continue...</text>
+        <event/>
+    </choice>
+
+    <choice>
+        <text>Learn more about FTL: Advanced Edition II. (Includes Tutorial)</text>
+        <event>
+            <text>FTL: Advanced Edition II is a fan-made expansion for FTL: Faster Than Light, developed by LuckyJojo11. Its goal is to preserve the original gameplay experience while introducing new content, much like the original Advanced Edition did.</text>
+
+            <choice>
+                <text>Continue...</text>
+                <event>
+                    <text>The Mod's Events are similar to Vanilla Events, but there are some special things:&#10;&#10;Sone Events give you different colored Options:</text>
+                    <choice>
+                        <text>White Options are like normal.</text>
+                        <event load="START_GAME_TUTORIAL_AEII"/>
+                    </choice>
+                    <choice req="pilot" lvl="1" hidden="true">
+                        <text>Blue Options often have a better result. They are unlocked by having special Equipment or Crew</text>
+                        <event load="START_GAME_TUTORIAL_AEII"/>
+                    </choice>
+                    <choice hidden="true">
+                        <text>[style[color:FF5555]]Red options have a High Risk - High Reward outcome. These often summon strong attacks that are rewarding, when survived. Sometimes they are locked behind equipment or crew[[/style]]</text>
+                        <event load="START_GAME_TUTORIAL_AEII"/>
+                    </choice>
+                </event>
+            </choice>
+        </event>
+    </choice>
+</event>
+
+<event name="START_GAME_TUTORIAL_AEII"/>
