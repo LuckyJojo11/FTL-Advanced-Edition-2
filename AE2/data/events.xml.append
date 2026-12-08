@@ -19,12 +19,16 @@
                         <text>White Options are like normal.</text>
                         <event load="START_GAME_TUTORIAL_AEII"/>
                     </choice>
-                    <choice req="pilot" lvl="1" hidden="true">
+                    <choice type="1" hidden="true">
+                        <text>Grey Options are locked. This means you don't meet a specific requirement, like having enaugh Scrap or other resources to buy something</text>
+                        <event load="START_GAME_TUTORIAL_AEII"/>
+                    </choice>
+                    <choice type="2" hidden="true">
                         <text>Blue Options often have a better result. They are unlocked by having special Equipment or Crew</text>
                         <event load="START_GAME_TUTORIAL_AEII"/>
                     </choice>
-                    <choice hidden="true">
-                        <text>[style[color:FF5555]]Red options have a High Risk - High Reward outcome. These often summon strong attacks that are rewarding, when survived. Sometimes they are locked behind equipment or crew[[/style]]</text>
+                    <choice type="3" hidden="true">
+                        <text>Red Options have a High Risk, High Reward outcome. These often summon strong attacks that are rewarding, when survived. Sometimes they are locked behind equipment or crew</text>
                         <event load="START_GAME_TUTORIAL_AEII"/>
                     </choice>
                 </event>
